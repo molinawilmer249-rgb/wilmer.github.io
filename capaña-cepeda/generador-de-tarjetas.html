@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplica el cambio - Campaña Iván Cepeda</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; text-align: center; padding: 20px; color: #333; }
+        .card { background: white; max-width: 400px; margin: 0 auto; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; font-size: 22px; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; background-color: #25D366; color: white; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 15px; }
+        button:hover { background-color: #128C7E; }
+        .footer { margin-top: 20px; font-size: 12px; color: #777; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Envíale una razón a un amigo para votar por Iván Cepeda 🇨🇴</h2>
+    <p>Personaliza el mensaje y convence a un indeciso por WhatsApp:</p>
+    
+    <input type="text" id="nombreAmigo" placeholder="¿Cómo se llama tu amigo/a? (Ej: María)">
+    
+    <select id="motivo">
+        <option value="paz">Su compromiso inquebrantable con la paz y las víctimas</option>
+        <option value="derechos">La defensa de los derechos humanos y la justicia social</option>
+        <option value="honestidad">Su trayectoria honesta y coherente en la política</option>
+        <option value="tierras">El apoyo a la restitución de tierras para los campesinos</option>
+    </select>
+
+    <button onclick="enviarWhatsApp()">⚡ Enviar por WhatsApp</button>
+</div>
+
+<p class="footer">Iniciativa ciudadana de apoyo técnico. ¡Cada voto cuenta!</p>
+
+<script>
+function enviarWhatsApp() {
+    const amigo = document.getElementById('nombreAmigo').value.trim();
+    const motivoSeleccionado = document.getElementById('motivo').value;
+    
+    if(!amigo) {
+        alert("Por favor, escribe el nombre de tu amigo para personalizar el mensaje.");
+        return;
+    }
+
+    // Definición de los textos según la opción seleccionada
+    let textoMotivo = "";
+    if(motivoSeleccionado === "paz") textoMotivo = "su compromiso real con la paz y la defensa de las víctimas en las regiones.";
+    if(motivoSeleccionado === "derechos") textoMotivo = "su lucha incansable por los derechos humanos y la justicia social para todos.";
+    if(motivoSeleccionado === "honestidad") textoMotivo = "su trayectoria limpia, honesta y coherente. Es un líder en el que podemos confiar.";
+    if(motivoSeleccionado === "tierras") textoMotivo = "su trabajo apoyando a los campesinos y la restitución de tierras.";
+
+    // Construcción del mensaje con formato de WhatsApp (* para negrita)
+    const mensaje = `¡Hola *${amigo}*! Quería compartirte por qué este voto en segunda vuelta es clave. Yo apoyo a *Iván Cepeda* principalmente por ${textoMotivo} Te invito a que conozcas su propuesta y nos sumemos al cambio. 🇨🇴✨`;
+    
+    // Codificar el texto para la URL
+    const urlPublicada = window.location.href; // Incluye el link de tu web para que se vuelva viral
+    const mensajeCompleto = `${mensaje} Puedes ver más razones aquí: ${urlPublicada}`;
+    const urlWhatsapp = `https://whatsapp.com{encodeURIComponent(mensajeCompleto)}`;
+    
+    // Abrir WhatsApp
+    window.open(urlWhatsapp, '_blank');
+}
+</script>
+
+</body>
+</html>
